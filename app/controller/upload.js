@@ -57,7 +57,7 @@ export default {
                 size: fileSize,
                 mimetype: data.mimetype,
                 path: `/public/upload/${newFilename}`,
-                url: `http://127.0.0.1:9999/public/upload/${newFilename}`,
+                url: `/public/upload/${newFilename}`,
                 uploadTime: new Date().toISOString()
             };
             
@@ -124,7 +124,7 @@ export default {
                 size: fileSize,
                 mimetype: data.mimetype,
                 path: `/public/upload/${newFilename}`,
-                url: `http://127.0.0.1:9999/public/upload/${newFilename}`,
+                url: `/public/upload/${newFilename}`,
                 uploadTime: new Date().toISOString()
             };
             

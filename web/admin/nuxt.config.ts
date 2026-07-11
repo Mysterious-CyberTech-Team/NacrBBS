@@ -9,9 +9,23 @@ export default defineNuxtConfig({
   },
   compatibilityDate: '2025-05-15',
   devtools: false,
+  ssr: false,
   devServer: {
     host: '0.0.0.0',
-    port: 3000,
+    port: 3008,
+  },
+  nitro: {
+    devServer: {
+      port: 3008,
+    },
+    routeRules: {
+      '/api/**': {
+        proxy: 'http://127.0.0.1:9999/api/**',
+      },
+      '/public/**': {
+        proxy: 'http://127.0.0.1:9999/public/**',
+      }
+    }
   },
   css: [
     '@arco-design/web-vue/dist/arco.css',  // Arco Design 官方样式
@@ -25,7 +39,15 @@ export default defineNuxtConfig({
   app: {
     pageTransition: {
       name: 'page',
-      mode: 'out-in', // 等待当前页面过渡完成再进入新页面
+      mode: 'out-in',
+    },
+    head: {
+      meta: [
+        {
+          name: 'viewport',
+          content: 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'
+        }
+      ]
     }
   },
   vite: {

@@ -130,6 +130,8 @@ export default async function (router) {
         await open.post('/GetMsgs', 'user/Frame/msg@GetMsgs');
         /* 获取勋章列表 getMedal */
         await open.post('/getMedalList', 'user/medal@getMedal');
+        /* 获取我的图片审核记录 */
+        await open.post('/GetMyImageReviews', 'user/Frame/imageReview@GetMyImageReviews');
 
 
     })
@@ -250,6 +252,10 @@ export default async function (router) {
         await open.post('/DelThreadsAdmin', 'Admin/threads@DeleteThread');
         /* 获取举报记录 GetReport */
         await open.post('/GetReportAdmin', 'Admin/threads@GetReport');
+        /* 审核帖子 */
+        await open.post('/ReviewThread', 'Admin/threads@ReviewThread');
+        /* 审核评论 */
+        await open.post('/ReviewComment', 'Admin/threads@ReviewComment');
 
         /* 获取分类列表 */
         await open.post('/getCategoryList', 'Admin/category@getCategory');
@@ -273,6 +279,29 @@ export default async function (router) {
         await open.post('/editMedal', 'Admin/medal@editMedal');
         /* 删除勋章 delMedal */
         await open.post('/delMedal', 'Admin/medal@delMedal');
+        /* 获取图片审核列表 */
+        await open.post('/GetImageReviews', 'Admin/Frame/imageReview@GetImageReviews');
+        /* 审核通过图片 */
+        await open.post('/ApproveImageReview', 'Admin/Frame/imageReview@ApproveImageReview');
+        /* 审核拒绝图片 */
+        await open.post('/RejectImageReview', 'Admin/Frame/imageReview@RejectImageReview');
       
+    })
+
+    await router.group('/api/reviewer', ['RTokenVar'], async (open) => {
+        /* 获取待审核帖子列表 */
+        await open.post('/GetPendingThreads', 'Reviewer/index@GetPendingThreads');
+        /* 审核帖子 */
+        await open.post('/ReviewThread', 'Reviewer/index@ReviewThread');
+        /* 获取待审核评论列表 */
+        await open.post('/GetPendingComments', 'Reviewer/index@GetPendingComments');
+        /* 审核评论 */
+        await open.post('/ReviewComment', 'Reviewer/index@ReviewComment');
+        /* 获取待审核图片列表 */
+        await open.post('/GetPendingImageReviews', 'Reviewer/index@GetPendingImageReviews');
+        /* 审核通过图片 */
+        await open.post('/ApproveImageReview', 'Reviewer/index@ApproveImageReview');
+        /* 审核拒绝图片 */
+        await open.post('/RejectImageReview', 'Reviewer/index@RejectImageReview');
     })
 }

@@ -1,7 +1,7 @@
 <template>
     <div class="comment-item">
         <div class="comment-avatar">
-            <img :src="data.user?.n_avatar || '/default-avatar.png'" :alt="data.user?.n_nickname">
+            <img :src="data.user?.n_avatar || '/public/default-avatar.png'" :alt="data.user?.n_nickname">
         </div>
         <div class="comment-content">
             <div class="comment-header">
@@ -216,5 +216,31 @@ const DelComments = async (id) => {
             }
         }
     }
+}
+
+@media (max-width: 767px) {
+  .comment-item {
+    padding: 12px;
+    gap: 10px;
+  }
+  .comment-item .comment-avatar img {
+    width: 24px;
+    height: 24px;
+    border-width: 1px;
+  }
+  .comment-item .comment-content .comment-header {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .comment-item .comment-content .comment-header .comment-author {
+    font-size: 13px;
+  }
+  .comment-item .comment-content .comment-body {
+    font-size: 13px;
+  }
+  .comment-item .comment-content .comment-actions .action-btn {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
 }
 </style>

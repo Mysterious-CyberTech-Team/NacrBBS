@@ -10,7 +10,7 @@
                 <icon-relation class="icon" />
                 <p>圈子</p>
             </div>
-            <div :class="['TabbarItem', { active: ShowIndex == '/user' }]" @click="ChangePage('/user')">
+            <div :class="['TabbarItem', { active: ShowIndex == '/user/home' }]" @click="ChangePage('/user/home')">
                 <icon-user class="icon" />
                 <p>我的</p>
             </div>
@@ -46,7 +46,7 @@ const ChangePage = (index) => {
 }
 
 /* 视口小于768px时显示 */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     .Tabbar {
         display: block;
         position: fixed;
@@ -83,7 +83,7 @@ const ChangePage = (index) => {
     }
 
     .He {
-        height: 100px;
+        height: 80px;
     }
 }
 </style>

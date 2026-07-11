@@ -11,28 +11,32 @@ export function useApiFetch() {
       .join('&')
 
   const request = async (method, url, data = {}, headers = {}) => {
-    const res = await useFetch(apiBase + url, {
-      method,
-      query: method === 'GET' ? data : undefined,
-      body: method === 'POST' ?
-        toUrlEncoded(data) :
-        undefined,
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-        ...(token ? {
-          Usertoken: token
-        } : {}),
-        ...headers,
-      }
-    })
     try {
-      if (JSON.parse(res.data.value).code == 401) {
-        // navigateTo('/login')
+      const res = await useFetch(apiBase + url, {
+        method,
+        query: method === 'GET' ? data : undefined,
+        body: method === 'POST' ?
+          toUrlEncoded(data) :
+          undefined,
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          ...(token ? {
+            Usertoken: token
+          } : {}),
+          ...headers,
+        }
+      })
+      try {
+        const parsed = JSON.parse(res.data.value)
+        if (parsed && parsed.code == 401) {
+          // navigateTo('/login')
+        }
+        return parsed
+      } catch (e) {
+        return res.data.value
       }
-
-      return JSON.parse(res.data.value) // 如果返回的是 JSON，Nuxt 会自动解析
     } catch (e) {
-      return res.data.value
+      return null
     }
   }
 

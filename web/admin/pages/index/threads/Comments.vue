@@ -29,6 +29,12 @@
                     <template #n_html="{ record }">
                         <div class="comment-content" v-html="record.n_html" />
                     </template>
+                    <template #n_status="{ record }">
+                        <a-tag v-if="record.n_status === 0" color="orange">待审核</a-tag>
+                        <a-tag v-else-if="record.n_status === 1" color="green">已通过</a-tag>
+                        <a-tag v-else-if="record.n_status === 2" color="red">已拒绝</a-tag>
+                        <a-tag v-else color="gray">未设置</a-tag>
+                    </template>
                     <template #thread_name="{ record }">
                         <div class="thread-info">
                             <div class="thread-name">{{ record.thread?.n_name }}</div>
@@ -50,6 +56,8 @@
                     </template>
                     <template #console="{ record }">
                         <a-space>
+                            <a-button v-if="record.n_status === 0" size="mini" type="primary" status="success" @click="reviewComment(record.id, 1)">通过</a-button>
+                            <a-button v-if="record.n_status === 0" size="mini" type="primary" status="warning" @click="reviewComment(record.id, 2)">拒绝</a-button>
                             <a-popconfirm content="确认要删除此回复？删除后将无法恢复" type="error" @ok="() => { delUser(record.id) }"
                                 position="bottom">
                                 <a-button size="mini" type="primary" status="danger">删除</a-button>
@@ -134,6 +142,11 @@ const columns = [
         width: 180,
     },
     {
+        title: '审核状态',
+        slotName: 'n_status',
+        width: 100,
+    },
+    {
         title: '操作',
         dataIndex: 'console',
         slotName: 'console',
@@ -154,6 +167,17 @@ const delUser = async (id) => {
         GetUserList()
     } else {
         Message.error(res.msg)
+    }
+}
+
+/* 审核评论 */
+const reviewComment = async (id, status) => {
+    const res = await useApiFetch().post('/api/ReviewComment', { id, status })
+    if (res.code === 200) {
+        Message.success(res.msg)
+        GetUserList()
+    } else {
+        Message.error(res.msg || '操作失败')
     }
 }
 

@@ -15,7 +15,7 @@ A modern, lightweight open-source community forum system
 
 If this project helps you, please give it a ⭐️ Star to support us!
 
-- Repository: [https://gitee.com/wuaxcn/nacrbbs](https://gitee.com/wuaxcn/nacrbbs)
+- Repository: [https://github.com/Mysterious-CyberTech-Team/NacrBBS](https://github.com/Mysterious-CyberTech-Team/NacrBBS)
 - Issues: [Issues](https://gitee.com/wuaxcn/nacrbbs/issues)
 - QQ: 21089086
 - WeChat: rsrx9595

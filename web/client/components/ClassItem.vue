@@ -123,4 +123,39 @@ const formatNumber = (num) => {
         }
     }
 }
+
+@media (max-width: 767px) {
+  .Itemlist {
+    padding: 8px 4px;
+  }
+  .Itemlist .Avatar {
+    width: 48px;
+    margin: 4px;
+  }
+  .Itemlist .Avatar img {
+    width: 48px;
+    height: 48px;
+  }
+  .Itemlist .UserDetail {
+    width: calc(100% - 64px);
+    padding-top: 2px;
+    margin-left: 5px;
+  }
+  .Itemlist .UserDetail .nickname {
+    font-size: 14px;
+  }
+  .Itemlist .UserDetail .note {
+    font-size: 11px;
+    margin: 3px 0;
+  }
+  .Itemlist .Interactions {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .Itemlist .Interactions .item .label,
+  .Itemlist .Interactions .item .value {
+    font-size: 11px;
+  }
+}
 </style>

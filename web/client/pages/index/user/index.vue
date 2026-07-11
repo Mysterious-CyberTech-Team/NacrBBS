@@ -16,7 +16,14 @@
 
 <script setup>
 import { Message } from '@arco-design/web-vue';
+const route = useRoute()
 const UserInfo = useUserInfo()
+
+// 当访问 /user 时重定向到 /user/home
+if (route.path === '/user' || route.path === '/user/') {
+    navigateTo('/user/home')
+}
+
 UserInfo.init((res) => {
     if (!res) {
         Message.error('请先登录')

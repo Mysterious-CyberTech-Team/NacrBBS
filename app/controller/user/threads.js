@@ -18,7 +18,8 @@ export default {
             n_price: pre.n_price == null || pre.n_price == undefined || !pre.n_price || pre.n_price == '' || pre.n_price == 'null' ? 0 : pre.n_price,
             n_resources: pre.n_resources,
             n_haveimage: pre.n_haveimage,
-            n_havevideo: pre.n_havevideo
+            n_havevideo: pre.n_havevideo,
+            n_status: 0
         }
 
         const Threads = await global.db.insert('n_threads', Form)
@@ -56,7 +57,7 @@ export default {
             console.log(error);
         }
         AssignMedal.AssignMedal(Ware.id)
-        global.sendMsg(reply, 200, '操作成功');
+        global.sendMsg(reply, 200, '发布成功，等待审核');
     }),
     /* 编辑贴贴 */
     EditThreads: (request, reply) => global.Fun(reply, async () => {
@@ -84,6 +85,7 @@ export default {
         }
 
         await global.db.update('n_threads', Form, 'id = ?', [pre.id])
+        await global.db.update('n_threads', { n_status: 0 }, 'id = ?', [pre.id])
         await global.db.delete('n_tclist', 'n_tid = ?', [pre.id])
 
         /* 写入分类以及话题 */
@@ -187,7 +189,8 @@ export default {
             n_uid: Ware.id,
             n_html: pre.n_html,
             n_cid: pre.n_cid ?? 0,
-            n_time: new Date()
+            n_time: new Date(),
+            n_status: 0
         }
         await global.db.insert('n_comment', from);
 
@@ -195,7 +198,7 @@ export default {
         await global.db.query('UPDATE n_class SET n_hotnum = n_hotnum + 1 WHERE id in (select n_cid from n_tclist where n_tid = ?)', [pre.id])
         /* 写入评论数量 */
         await global.db.query('UPDATE n_threads SET n_msgs = n_msgs + 1,n_msglastTime = ? WHERE id = ?', [new Date(), pre.id])
-        global.sendMsg(reply, 200, '评论成功');
+        global.sendMsg(reply, 200, '评论成功，等待审核');
         AssignMedal.AssignMedal(Ware.id)
 
     }),

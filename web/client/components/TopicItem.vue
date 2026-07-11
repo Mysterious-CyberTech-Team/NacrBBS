@@ -118,4 +118,27 @@ const formatNumber = (num) => {
         }
     }
 }
+
+@media (max-width: 767px) {
+  .Itemlist .Avatar {
+    width: 40px;
+    font-size: 20px;
+  }
+  .Itemlist .UserDetail {
+    width: calc(100% - 60px);
+    padding-top: 6px;
+    margin-left: 5px;
+  }
+  .Itemlist .UserDetail .nickname {
+    font-size: 14px;
+  }
+  .Itemlist .Interactions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .Itemlist .Interactions .item .label,
+  .Itemlist .Interactions .item .value {
+    font-size: 11px;
+  }
+}
 </style>

@@ -117,7 +117,7 @@ onMounted(() => {
 
 
 <style lang="scss" scoped>
-/* 视口大于768px时的样式 */
+/* 视口大于等于768px时的样式 */
 @media (min-width: 768px) {
     .MainBox {
         display: flex;
@@ -199,7 +199,7 @@ onMounted(() => {
 }
 
 /* 视口小于768px时的样式 */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     .MainBox {
         display: flex;
         width: 100%;

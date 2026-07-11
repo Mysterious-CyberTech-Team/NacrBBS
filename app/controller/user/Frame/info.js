@@ -75,6 +75,34 @@ export default {
         delete pre.n_encoding
         delete pre.n_balance
 
+        const currentUser = users[0];
+
+        /* 头像审核：如果头像变了，写入审核表，保留旧头像 */
+        if (pre.n_avatar && pre.n_avatar !== currentUser.n_avatar) {
+            await global.db.insert('n_image_review', {
+                n_uid: Ware.id,
+                n_type: 'avatar',
+                n_old_url: currentUser.n_avatar,
+                n_new_url: pre.n_avatar,
+                n_status: 0,
+                n_time: new Date()
+            });
+            delete pre.n_avatar;
+        }
+
+        /* 背景图审核：如果背景变了，写入审核表，保留旧背景 */
+        if (pre.n_userback && pre.n_userback !== currentUser.n_userback) {
+            await global.db.insert('n_image_review', {
+                n_uid: Ware.id,
+                n_type: 'userback',
+                n_old_url: currentUser.n_userback,
+                n_new_url: pre.n_userback,
+                n_status: 0,
+                n_time: new Date()
+            });
+            delete pre.n_userback;
+        }
+
         await global.db.update('n_users', pre, 'id = ?', [Ware.id])
 
         global.sendMsg(reply, 200, '修改成功');

@@ -427,4 +427,71 @@ watch(() => props.data, (newVal, oldVal) => {
         }
     }
 }
+
+@media (max-width: 767px) {
+  .Itemlist {
+    width: calc(100% - 12px);
+    padding: 6px;
+  }
+  .Itemlist .ButtonSection {
+    right: 6px;
+    top: 6px;
+  }
+  .Itemlist .UserInfo .Avatar {
+    width: 44px;
+    margin: 3px;
+  }
+  .Itemlist .UserInfo .Avatar .AvatarImg {
+    width: 38px;
+    height: 38px;
+  }
+  .Itemlist .UserInfo .UserDetail {
+    padding-top: 6px;
+    margin-left: 4px;
+  }
+  .Itemlist .UserInfo .UserDetail .nickname {
+    font-size: 14px;
+  }
+  .Itemlist .UserInfo .UserDetail .UserInfoBox .nickname {
+    font-size: 14px;
+  }
+  .Itemlist .Content {
+    width: calc(100% - 10px);
+    margin-right: 5px;
+    padding: 0 5px;
+  }
+  .Itemlist .Content .PostContent .Title {
+    font-size: 14px;
+  }
+  .Itemlist .Content .PostContent .word {
+    font-size: 12px;
+    margin-top: 6px;
+  }
+  .Itemlist .Content .ImageList {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+  .Itemlist .Content .one {
+    grid-template-columns: 1fr;
+  }
+  .Itemlist .Content .two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .Itemlist .Content .ImageList .media-item {
+    border-radius: 6px;
+  }
+  .Itemlist .Content .Interactions .item span {
+    font-size: 11px;
+  }
+  .Itemlist .Content .Interactions .item .icon {
+    font-size: 14px;
+  }
+  .Itemlist .Content .PostActions {
+    margin-top: 10px;
+  }
+  .Itemlist .Content .PostActions .Category .Tag {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+}
 </style>

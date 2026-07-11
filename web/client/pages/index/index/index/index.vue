@@ -163,11 +163,13 @@ onMounted(() => {
                     display: flex;
 
                     .search-input {
-                        width: calc(100% - 120px);
+                        flex: 1;
+                        min-width: 0;
                         border-radius: 7px;
                     }
 
                     .send-btn {
+                        flex-shrink: 0;
                         border-radius: 7px;
                         margin-left: 10px;
                         background-color: rgb(0, 209, 129);
@@ -224,7 +226,7 @@ onMounted(() => {
 }
 
 /* 视口小于768px时的样式 */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     .MainBox {
         display: flex;
         width: 100%;
@@ -249,11 +251,13 @@ onMounted(() => {
                     display: flex;
 
                     .search-input {
-                        width: calc(100% - 120px);
+                        flex: 1;
+                        min-width: 0;
                         border-radius: 7px;
                     }
 
                     .send-btn {
+                        flex-shrink: 0;
                         border-radius: 7px;
                         margin-left: 10px;
                         background-color: rgb(0, 209, 129);
@@ -265,7 +269,7 @@ onMounted(() => {
 
             .PageNav {
                 width: calc(100% - 20px);
-                margin-top: 5 px;
+                margin-top: 5px;
                 display: flex;
                 padding: 10px;
                 border-radius: 10px;

@@ -78,7 +78,7 @@
                                     账户设置
                                 </a-doption>
                                 <a-divider style="margin: 4px 0" />
-                                <a-doption>
+                                <a-doption @click="handleLogout">
                                     <template #icon><icon-export /></template>
                                     退出登录
                                 </a-doption>
@@ -120,6 +120,12 @@ const MobShow = ref(false)
 const SecondNavShow = ref(false)
 const currentPath = ref([])
 
+const handleLogout = () => {
+    const AToken = useCookie('AToken')
+    AToken.value = null
+    navigateTo('/login')
+}
+
 /* 当前页面 */
 const currentPage = ref({
     TopNav: '',
@@ -133,6 +139,7 @@ const getTopNav = async () => {
     const res = await useApiFetch().post('/api/getNavList', { fid: 0 })
     if (res.code == 200) {
         TopNav.value = res.data
+        if (!TopNav.value || TopNav.value.length === 0) return
         currentPage.value.TopNav = TopNav.value[0].id
         if (currentPage.value.TopNavInfo.id) {
             getSecondNav(currentPage.value.TopNavInfo, false)
@@ -165,11 +172,11 @@ const getSecondNav = async (info, type = true) => {
 /* 切换页面 并改变页眉 */
 const gopage = (info, type = true) => {
 
-    if (!type) return false;
+    if (!type || !info) return false;
 
     currentPage.value.SecondNav = info.id
     if (info.n_type === '1') {
-        currentPath.value = [...info.n_fid_list, { ...info, n_fid_list: [] }]
+        currentPath.value = [...(info.n_fid_list || []), { ...info, n_fid_list: [] }]
         if (!type) {
             return false;
         }
@@ -193,20 +200,23 @@ const gopage = (info, type = true) => {
 const tryRecover = () => {
     if (localStorage.getItem('cpenx_config')) {
         const config = JSON.parse(localStorage.getItem('cpenx_config'))
-        if (config.currentPath && config.currentPage) {
+        if (config.currentPath && config.currentPath.length > 0 && config.currentPage) {
             currentPath.value = config.currentPath
             currentPage.value = config.currentPage
             SecondNavShow.value = config.SecondNavShow
 
-
-            navigateTo(config.currentPath[config.currentPath.length - 1].n_path)
-            useSeoSet({
-                title: config.currentPath[config.currentPath.length - 1].n_name + ' - Cpen X 后台管理系统'
-            })
+            const lastPath = config.currentPath[config.currentPath.length - 1]
+            if (lastPath && lastPath.n_path) {
+                navigateTo(lastPath.n_path)
+                useSeoSet({
+                    title: lastPath.n_name + ' - Cpen X 后台管理系统'
+                })
+            }
             // getSecondNav(config.currentPath[config.currentPath.length - 1],false)
             getTopNav()
         } else {
             localStorage.removeItem('cpenx_config')
+            getTopNav()
         }
     } else {
         getTopNav()

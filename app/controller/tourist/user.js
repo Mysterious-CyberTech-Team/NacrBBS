@@ -6,6 +6,10 @@ export default {
         const Ware = request.Ware;
         if (pre.id) {
             if (pre.id == 'me') {
+                if (!Ware || !Ware.id) {
+                    global.sendMsg(reply, 401, '请先登录');
+                    return;
+                }
                 pre.id = Ware.id;
             }
             const res = await global.db.query('SELECT * FROM n_users WHERE id = ?', [pre.id])
@@ -44,6 +48,13 @@ export default {
 
             thread.medals = medals;
             
+            /* 获取用户组信息 */
+            if (thread.n_group_id && thread.n_group_id > 0) {
+                const groupInfo = await global.db.query('SELECT * FROM n_usergroup WHERE id = ?', [thread.n_group_id]);
+                if (groupInfo.length > 0) {
+                    thread.VipInfo = groupInfo[0];
+                }
+            }
 
             global.sendMsg(reply, 200, '获取成功', thread);
             return;
@@ -53,6 +64,10 @@ export default {
         let OSql = ``
         /* 请求我的粉丝 */
         if(pre.uid == 'me'){
+            if (!Ware || !Ware.id) {
+                global.sendMsg(reply, 401, '请先登录');
+                return;
+            }
             pre.uid = Ware.id;
         }
         if (pre.followers && pre.uid) {

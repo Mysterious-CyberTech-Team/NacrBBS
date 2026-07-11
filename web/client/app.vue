@@ -8,14 +8,16 @@
 <script setup>
 const SiteConfig = useSiteConfig()
 
-const res = await useApiSsr('config', '/api/webinfo')
-if (res && res.code == 200) {
-  SiteConfig.increment(res.data)
-} else {
-  navigateTo('/error')
+try {
+  const res = await useApiSsr('config', '/api/webinfo')
+  if (res && res.code == 200) {
+    SiteConfig.increment(res.data)
+  } else {
+    console.error('config API failed:', res)
+  }
+} catch (e) {
+  console.error('config API error:', e)
 }
-
-
 </script>
 
 <style>

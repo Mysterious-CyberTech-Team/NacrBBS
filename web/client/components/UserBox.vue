@@ -10,6 +10,10 @@
                 <p class="nickname">
                     {{ Users?.n_nickname }}
                 </p>
+                <span v-if="Users?.VipInfo?.n_name" class="group-badge" :style="{ backgroundColor: Users.VipInfo.n_back, color: Users.VipInfo.n_text_color || '#fff' }">
+                    <img v-if="Users.VipInfo.n_icon" :src="Users.VipInfo.n_icon" class="group-icon" />
+                    {{ Users.VipInfo.n_name }}
+                </span>
                 <a-tooltip v-for="(value, index) in Users?.medals || []" :key="index" :content="value.n_name"
                     position="bottom">
                     <img :src="value.n_src" alt="勋章" class="medal-icon" />
@@ -147,11 +151,29 @@ const LikeUser = async () => {
         gap:3px;
         justify-content: center;
             margin-top: 10px;
-        .nickname {
-            text-align: center;
-            font-size: 15px;
-            color: #333;
-        }
+.nickname {
+                            text-align: center;
+                            font-size: 15px;
+                            color: #333;
+                        }
+
+                        .group-badge {
+                            font-size: 11px;
+                            padding: 1px 6px;
+                            border-radius: 3px;
+                            margin-left: 6px;
+                            vertical-align: middle;
+                            white-space: nowrap;
+                            display: inline-block;
+                        }
+
+                        .group-icon {
+                            width: 14px;
+                            height: 14px;
+                            vertical-align: middle;
+                            margin-right: 2px;
+                            border-radius: 2px;
+                        }
 
         .medal-icon {
             height: 20px;
@@ -200,5 +222,43 @@ const LikeUser = async () => {
             background-color: #999999;
         }
     }
+}
+
+@media (max-width: 767px) {
+  .UserInfo .UserBack {
+    height: 100px;
+  }
+  .UserInfo .avatar {
+    width: 56px;
+    height: 56px;
+    margin-top: -28px;
+    border-width: 2px;
+  }
+  .UserInfo .UserInfoBox {
+    margin-top: 6px;
+  }
+  .UserInfo .UserInfoBox .nickname {
+    font-size: 13px;
+  }
+  .UserInfo .UserInfoBox .medal-icon {
+    height: 16px;
+  }
+  .UserInfo .UserDetail {
+    width: calc(100% - 24px);
+    margin: 6px;
+    padding: 6px;
+    gap: 4px;
+  }
+  .UserInfo .UserDetail .Item .Value {
+    font-size: 12px;
+  }
+  .UserInfo .UserDetail .Item .Label {
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  .UserInfo .Follow .FollowBtn {
+    font-size: 13px;
+    height: 34px;
+  }
 }
 </style>

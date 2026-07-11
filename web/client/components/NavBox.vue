@@ -103,4 +103,34 @@ const ChangeNav = (value) => {
     }
 
 }
+
+@media (max-width: 767px) {
+  .NavLisbox {
+    padding: 0 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .NavLisbox::-webkit-scrollbar {
+    display: none;
+  }
+  .NavLisbox .Item {
+    font-size: 13px;
+    padding: 8px 0;
+    margin-right: 14px;
+  }
+  .NavLisbox .Item span {
+    white-space: nowrap;
+  }
+  .NavLisbox .active::after {
+    height: 3px;
+    bottom: 0;
+    left: 8px;
+    width: calc(100% - 16px);
+  }
+  .authWidth .Item {
+    font-size: 13px;
+    padding: 8px 0;
+  }
+}
 </style>

@@ -21,6 +21,12 @@
                             <img alt="avatar" :src="record.n_icon" />
                         </a-avatar>
                     </template>
+                    <template #n_status="{ record }">
+                        <a-tag v-if="record.n_status === 0" color="orange">待审核</a-tag>
+                        <a-tag v-else-if="record.n_status === 1" color="green">已通过</a-tag>
+                        <a-tag v-else-if="record.n_status === 2" color="red">已拒绝</a-tag>
+                        <a-tag v-else color="gray">未设置</a-tag>
+                    </template>
                     <template #n_nickname="{ record }">
                         {{ record.user?.n_nickname }}
                     </template>
@@ -35,6 +41,8 @@
                     <template #console="{ record }">
                         <a-space>
                             <a-button size="mini" @click="navigateTo('/threads/info/' + record.id)" type="primary">编辑</a-button>
+                            <a-button v-if="record.n_status === 0" size="mini" type="primary" status="success" @click="reviewThread(record.id, 1)">通过</a-button>
+                            <a-button v-if="record.n_status === 0" size="mini" type="primary" status="warning" @click="reviewThread(record.id, 2)">拒绝</a-button>
                             <a-popconfirm content="确认要删除此数据？删除后将无法恢复" type="error" @ok="() => { delUser(record.id) }"
                                 position="bottom">
                                 <a-button size="mini" type="primary" status="danger">删除</a-button>
@@ -132,6 +140,11 @@ const columns = [
         dataIndex: 'n_read',
     },
     {
+        title: '审核状态',
+        slotName: 'n_status',
+        width: 100,
+    },
+    {
         title: '发布时间',
         dataIndex: 'n_time',
         width: 200,
@@ -157,6 +170,17 @@ const delUser = async (id) => {
         GetUserList()
     } else {
         Message.error(res.msg)
+    }
+}
+
+/* 审核帖子 */
+const reviewThread = async (id, status) => {
+    const res = await useApiFetch().post('/api/ReviewThread', { id, status })
+    if (res.code === 200) {
+        Message.success(res.msg)
+        GetUserList()
+    } else {
+        Message.error(res.msg || '操作失败')
     }
 }
 

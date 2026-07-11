@@ -1,3 +1,28 @@
-/node_modules/
-/web/**/.nuxt/
-/web/**/.output/
+node_modules/
+dist/
+.output/
+.nuxt/
+*.log
+.env
+.env.local
+.DS_Store
+*.swp
+*.swo
+
+# IDE
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Nuxt
+web/*/nuxt.d.ts
+web/*/auto-imports.d.ts
+web/*/components.d.ts
+
+# Docker
+docker-compose.override.yml

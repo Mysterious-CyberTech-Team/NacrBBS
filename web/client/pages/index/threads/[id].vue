@@ -9,6 +9,8 @@
 
                 <div class="ThreadInfo">
                     <h1>{{ Info.n_name }}</h1>
+                    <a-tag v-if="Info.n_status === 0" color="orange" size="small" style="margin-left: 8px;vertical-align: middle;">待审核</a-tag>
+                    <a-tag v-else-if="Info.n_status === 2" color="red" size="small" style="margin-left: 8px;vertical-align: middle;">已拒绝</a-tag>
                     <div>
                         <a-space wrap>
                             <p class="User">

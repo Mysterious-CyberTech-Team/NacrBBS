@@ -156,13 +156,13 @@ const changeIndexShow = (index, path) => {
 }
 
 /* 视口小于768px时的样式 */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
 
     .PageBox {
         width: calc(100%);
         min-height: calc(100vh);
         position: relative;
-        overflow: hidden;
+        overflow: visible;
 
         .PageContent {
             width: calc(100% - 20px);
@@ -239,8 +239,8 @@ const changeIndexShow = (index, path) => {
 
             .Content {
                 width: calc(100%);
-                min-height: calc(100vh - 200px);
-                padding-bottom: 20px;
+                min-height: calc(100vh - 140px);
+                padding-bottom: 90px;
 
                 /* 隐藏滚动条 */
                 &::-webkit-scrollbar {

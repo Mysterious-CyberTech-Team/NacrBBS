@@ -61,7 +61,7 @@ const MobShow = ref(false)
 
 const GoUser = () => {
     if (UserInfo.$state.UserInfo.id) {
-        navigateTo('/user')
+        navigateTo('/user/home')
     } else {
         navigateTo('/login')
     }
@@ -72,8 +72,8 @@ const GoUser = () => {
 </script>
 
 <style lang="scss" scoped>
-/* 视口大于728 */
-@media (min-width: 728px) {
+/* 视口大于768px */
+@media (min-width: 768px) {
     .page {
         width: 100%;
         height: calc(100vh);
@@ -232,17 +232,17 @@ const GoUser = () => {
 
             .page-container {
                 width: calc(100%);
-                overflow: hidden;
+                overflow: visible;
 
                 .main-content {
                     width: 100%;
-                    overflow: hidden;
+                    overflow: visible;
 
                     .content {
                         // background-color: #fff;
-                        overflow: hidden;
+                        overflow: visible;
                         margin-bottom: 20px;
-                        height: calc(100vh);
+                        min-height: calc(100vh - 70px);
                     }
                 }
             }
@@ -255,14 +255,14 @@ const GoUser = () => {
 
 }
 
-/* 视口小于728 */
-@media (max-width: 728px) {
+/* 视口小于768px */
+@media (max-width: 767px) {
     .page {
         width: 100%;
-        height: calc(100vh);
+        min-height: calc(100vh);
         position: relative;
-        overflow: hidden;
-        overflow-y: auto;
+        overflow-x: hidden;
+        overflow-y: visible;
         background-color: #f8f8f8;
         background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
 
@@ -270,7 +270,7 @@ const GoUser = () => {
         .layout {
             width: calc(100%);
             margin: 0 auto;
-            overflow: hidden;
+            overflow: visible;
 
             .headerBox {
                 display: flex;
@@ -393,16 +393,16 @@ const GoUser = () => {
 
             .page-container {
                 width: calc(100%);
-                overflow: hidden;
+                overflow: visible;
 
                 .main-content {
                     width: 100%;
-                    overflow: hidden;
+                    overflow: visible;
 
                     .content {
                         // background-color: #fff;
-                        max-height: calc(100% - 190px);
-                        overflow: hidden;
+                        min-height: calc(100vh - 190px);
+                        overflow: visible;
                     }
 
 

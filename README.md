@@ -18,7 +18,7 @@
 
 
 - gitee项目地址：[https://gitee.com/wuaxcn/nacrbbs](https://gitee.com/wuaxcn/nacrbbs)
-- github项目地址：[https://github.com/nacrcn/nacrbbs](https://github.com/nacrcn/nacrbbs)
+- github项目地址：[https://github.com/Mysterious-CyberTech-Team/NacrBBS](https://github.com/Mysterious-CyberTech-Team/NacrBBS)
 - 演示站：[https://bbs.nacr.cn/](https://bbs.nacr.cn/)
 - QQ：21089086
 - 微信：rsrx9595
@@ -102,7 +102,7 @@ Nacr 是采用前后端分离架构打造的全新轻量化论坛系统，界面
 #### 1. 克隆项目
 
 ```bash
-git clone https://github.com/nacrcn/nacrbbs.git
+git clone https://github.com/Mysterious-CyberTech-Team/NacrBBS.git
 cd nacrbbs
 ```
 

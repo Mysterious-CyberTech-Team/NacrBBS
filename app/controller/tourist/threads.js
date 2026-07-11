@@ -12,6 +12,15 @@ export default {
             }
             const thread = res[0];
 
+            if (thread.n_status !== 1) {
+                const isOwner = Ware && Ware.id && Ware.id === thread.n_uid;
+                const isAdmin = Ware && Ware.n_permission === 'admin';
+                if (!isOwner && !isAdmin) {
+                    global.sendMsg(reply, 403, '帖子正在审核中');
+                    return;
+                }
+            }
+
             // 获取用户信息
             const User = await global.db.query(`SELECT * FROM n_users WHERE id = ?`, [thread.n_uid]);
             thread.user = {
@@ -81,6 +90,9 @@ export default {
         if (pre.isMyBuy) {
             ordeSql += ` and id in (select n_tid from n_threads_buy where n_uid = ${Ware.id || 0})`
         }
+        if (!pre.ismy) {
+            ordeSql += ` and n_status = 1`
+        }
         const SqlBuilder = new global.SqlBuilder();
         const sql = SqlBuilder
             .add('n_name', pre.search, 'like')
@@ -89,40 +101,40 @@ export default {
             .add('n_havevideo', pre.video)
             .build();
         const res = await global.db.getPaginatedData('n_threads', sql.sql + ordeSql, sql.params, [pre.sort ?? 'id', pre.sortType ?? 'desc'], pre.page, pre.pagesize)
-        let Userid = []
-        for (let a in res.data) {
-            Userid.push(res.data[a].n_uid)
-
-        }
-        
-
-        /* 获取分类以及话题 */
-        const Tclist = await global.db.query(`SELECT n_cid,n_tid FROM n_tclist WHERE n_tid IN (${res.data.map(item => item.id).join(',')})`)
-        let CID = []
-        for (let a in Tclist) {
-            CID.push(Tclist[a].n_cid)
-        }
-
-        if (CID.length > 0) {
-            /* 获取分类 */
-            const Category = await global.db.query(`SELECT id,n_name,n_type,n_icon FROM n_class WHERE id IN (${CID.join(',')})`)
-            // 建立分类映射关系
-            const threadCategoryMap = {};
-            for (let item of Tclist) {
-                if (!threadCategoryMap[item.n_tid]) {
-                    threadCategoryMap[item.n_tid] = [];
-                }
-                const category = Category.find(cat => cat.id === item.n_cid);
-                if (category) {
-                    threadCategoryMap[item.n_tid].push(category);
-                }
-            }
-
+        const Userid = res.data.map(t => t.n_uid).filter(Boolean)
+        if (Userid.length > 0) {
+            const User = await global.db.query(`SELECT id,n_nickname,n_avatar FROM n_users WHERE id IN (${Userid.join(',')})`)
+            const userMap = User.reduce((acc, user) => {
+                acc[user.id] = user;
+                return acc;
+            }, {});
             res.data = res.data.map(thread => {
-                thread.category = threadCategoryMap[thread.id] || [];
+                thread.user = userMap[thread.n_uid];
                 return thread;
             });
+        }
 
+        const threadIds = res.data.map(item => item.id)
+        if (threadIds.length > 0) {
+            const Tclist = await global.db.query(`SELECT n_cid,n_tid FROM n_tclist WHERE n_tid IN (${threadIds.join(',')})`)
+            const CID = [...new Set(Tclist.map(item => item.n_cid))]
+            if (CID.length > 0) {
+                const Category = await global.db.query(`SELECT id,n_name,n_type,n_icon FROM n_class WHERE id IN (${CID.join(',')})`)
+                const threadCategoryMap = {};
+                for (let item of Tclist) {
+                    if (!threadCategoryMap[item.n_tid]) {
+                        threadCategoryMap[item.n_tid] = [];
+                    }
+                    const category = Category.find(cat => cat.id === item.n_cid);
+                    if (category) {
+                        threadCategoryMap[item.n_tid].push(category);
+                    }
+                }
+                res.data = res.data.map(thread => {
+                    thread.category = threadCategoryMap[thread.id] || [];
+                    return thread;
+                });
+            }
         }
 
         for (let a in res.data) {
@@ -157,34 +169,32 @@ export default {
             .add('n_tid', pre.id)
             .add('n_uid', pre.uid)
             .build();
-        const res = await global.db.getPaginatedData('n_comment', sql.sql + ordeSql, sql.params, ['id', 'desc'], pre.page, pre.pagesize)
-        /* 获取用户信息 */
-        let Userid = []
-        let Tid = []
-        for (let a in res.data) {
-            Userid.push(res.data[a].n_uid)
-            Tid.push(res.data[a].n_tid)
+        let statusFilter = ` and n_status = 1`
+        if (pre.ismy) {
+            statusFilter = ``
         }
-        const User = await global.db.query(`SELECT id,n_nickname,n_avatar FROM n_users WHERE id IN (${Userid.join(',')})`)
-        // 将用户信息添加到评论数据中
-        const userMap = User.reduce((acc, user) => {
-            acc[user.id] = user;
-            return acc;
-        }, {});
+        const res = await global.db.getPaginatedData('n_comment', sql.sql + ordeSql + statusFilter, sql.params, ['id', 'desc'], pre.page, pre.pagesize)
+        /* 获取用户信息 */
+        const Userid = res.data.map(c => c.n_uid).filter(Boolean)
+        const Tid = res.data.map(c => c.n_tid).filter(Boolean)
+        if (Userid.length > 0) {
+            const User = await global.db.query(`SELECT id,n_nickname,n_avatar FROM n_users WHERE id IN (${Userid.join(',')})`)
+            const userMap = User.reduce((acc, user) => {
+                acc[user.id] = user;
+                return acc;
+            }, {});
+            res.data = res.data.map(comment => {
+                comment.user = userMap[comment.n_uid];
+                return comment;
+            });
+        }
 
-        res.data = res.data.map(comment => {
-            comment.user = userMap[comment.n_uid];
-            return comment;
-        });
-
-        if (pre.uid) {
-            /* 获取帖子信息 */
+        if (Tid.length > 0) {
             const Thread = await global.db.query(`SELECT * FROM n_threads WHERE id IN (${Tid.join(',')})`)
             const threadMap = Thread.reduce((acc, thread) => {
                 acc[thread.id] = thread;
                 return acc;
             }, {});
-
             res.data = res.data.map(comment => {
                 comment.thread = threadMap[comment.n_tid];
                 return comment;

@@ -45,6 +45,7 @@
 
                 </div>
                 <div class="VipBox" @click="navigateTo('/user/vip')">
+                    <img v-if="UserInfo.$state.UserInfo?.VipInfo?.n_icon" :src="UserInfo.$state.UserInfo.VipInfo.n_icon" class="vip-icon" />
                     <p class="VipBoxTitle">{{ UserInfo.$state.UserInfo?.VipInfo?.n_name }}</p>
                     <p class="VipBoxNote">{{ UserInfo.$state.UserInfo?.VipInfo?.n_deft == '1' ? '无期限' :
                         UserInfo.$state.UserInfo?.n_group_time + ' 到期' }}
@@ -77,11 +78,35 @@
                         </div>
                         <p class="title">勋章中心</p>
                     </div>
-                    <div class="Item">
+                    <div class="Item" @click="navigateTo('/user/Buylog')">
                         <div class="icon" @click="navigateTo('/user/Buylog')">
                             <icon-bookmark />
                         </div>
                         <p class="title">购买记录</p>
+                    </div>
+                    <div class="Item" @click="navigateTo('/user/imageReview')">
+                        <div class="icon">
+                            <icon-image />
+                        </div>
+                        <p class="title">图片审核</p>
+                    </div>
+                    <div v-if="isReviewer || isAdmin" class="Item" @click="navigateTo('/review/home')">
+                        <div class="icon">
+                            <icon-safe />
+                        </div>
+                        <p class="title">审核后台</p>
+                    </div>
+                    <div v-if="isAdmin" class="Item" @click="openAdmin">
+                        <div class="icon">
+                            <icon-settings />
+                        </div>
+                        <p class="title">管理后台</p>
+                    </div>
+                    <div class="Item" @click="handleLogout">
+                        <div class="icon">
+                            <icon-export />
+                        </div>
+                        <p class="title">退出登录</p>
                     </div>
                 </div>
             </div>
@@ -94,6 +119,20 @@
 <script setup>
 import { Message } from '@arco-design/web-vue';
 const UserInfo = useUserInfo()
+const runtimeConfig = useRuntimeConfig()
+
+const isReviewer = computed(() => parseInt(UserInfo.$state.UserInfo?.n_group_id) === 7)
+const isAdmin = computed(() => parseInt(UserInfo.$state.UserInfo?.n_administrator) >= 1)
+
+const handleLogout = () => {
+    const UToken = useCookie('UToken')
+    UToken.value = null
+    navigateTo('/login')
+}
+
+const openAdmin = () => {
+    window.open(`${runtimeConfig.public.adminUrl || 'http://127.0.0.1:3003'}`, '_blank')
+}
 
 
 
@@ -217,6 +256,14 @@ onMounted(() => {
                 color: #ffd51b;
                 position: relative;
                 line-height: 50px;
+
+                .vip-icon {
+                    width: 20px;
+                    height: 20px;
+                    vertical-align: middle;
+                    margin-right: 6px;
+                    border-radius: 3px;
+                }
 
                 .VipBoxTitle {
                     font-size: 17px;
@@ -447,6 +494,14 @@ onMounted(() => {
                 color: #ffd51b;
                 position: relative;
                 line-height: 50px;
+
+                .vip-icon {
+                    width: 20px;
+                    height: 20px;
+                    vertical-align: middle;
+                    margin-right: 6px;
+                    border-radius: 3px;
+                }
 
                 .VipBoxTitle {
                     font-size: 17px;

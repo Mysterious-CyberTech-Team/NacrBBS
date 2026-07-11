@@ -4,7 +4,7 @@
             <div class="UserInfo">
                 <div class="TopBox">
                     <div class="TopBoxbACS" :style="{
-                        backgroundImage: `url(${Users.n_userback || '/default-banner.jpg'})`
+                        backgroundImage: `url(${Users.n_userback || '/public/default-banner.png'})`
                     }">
                         <div class="BackgroundImage">
                         </div>
@@ -20,6 +20,10 @@
                 <p class="nickname">
                     {{ Users?.n_nickname }}
                 </p>
+                <span v-if="Users?.VipInfo?.n_name" class="group-badge" :style="{ backgroundColor: Users.VipInfo.n_back, color: Users.VipInfo.n_text_color || '#fff' }">
+                    <img v-if="Users.VipInfo.n_icon" :src="Users.VipInfo.n_icon" class="group-icon" />
+                    {{ Users.VipInfo.n_name }}
+                </span>
                 <a-tooltip v-for="(value, index) in Users?.medals || []" :key="index" :content="value.n_name"
                     position="bottom">
                     <img :src="value.n_src" alt="勋章" class="medal-icon" />
@@ -300,6 +304,23 @@ const ShowIndex = ref('1')
                                 .nickname {
                                     font-weight: 800;
                                 font-size: 19px;
+                                }
+
+                                .group-badge {
+                                    font-size: 11px;
+                                    padding: 1px 6px;
+                                    border-radius: 3px;
+                                    margin-left: 6px;
+                                    vertical-align: middle;
+                                    white-space: nowrap;
+                                }
+
+                                .group-icon {
+                                    width: 14px;
+                                    height: 14px;
+                                    vertical-align: middle;
+                                    margin-right: 2px;
+                                    border-radius: 2px;
                                 }
 
                                 .medal-icon {

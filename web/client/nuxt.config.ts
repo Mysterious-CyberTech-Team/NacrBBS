@@ -9,9 +9,20 @@ export default defineNuxtConfig({
   },
   compatibilityDate: '2025-05-15',
   devtools: false,
+  ssr: false,
   devServer: {
     host: '0.0.0.0',
     port: 3000,
+  },
+  nitro: {
+    routeRules: {
+      '/api/**': {
+        proxy: 'http://127.0.0.1:9999/api/**',
+      },
+      '/public/**': {
+        proxy: 'http://127.0.0.1:9999/public/**',
+      }
+    }
   },
   css: [
     '@arco-design/web-vue/dist/arco.css',  // Arco Design 官方样式
@@ -20,6 +31,9 @@ export default defineNuxtConfig({
   modules: ['@pinia/nuxt'],
   plugins: ['~/plugins/arco'],
   runtimeConfig: {
+    public: {
+      adminUrl: 'http://127.0.0.1:3008'
+    }
   },
   app: {
     pageTransition: {

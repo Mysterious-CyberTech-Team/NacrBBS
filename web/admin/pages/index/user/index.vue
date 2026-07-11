@@ -46,6 +46,11 @@
                             {{ record.xu_recommendation ?? 0 }}
                         </a-tag>
                     </template>
+                    <template #n_administrator="{ record }">
+                        <a-tag v-if="record.n_administrator == '1'" color="red">管理员</a-tag>
+                        <a-tag v-else-if="record.n_administrator == '2'" color="arcoblue">审核员</a-tag>
+                        <a-tag v-else color="gray">普通用户</a-tag>
+                    </template>
                     <template #console="{ record }">
                         <a-space>
                             <a-button size="mini" @click="info = { ...record }, visible = true"
@@ -70,7 +75,7 @@
             visible = false
         }" unmountOnClose title="用户详情信息">
             <div>
-                <a-form style="margin: 0 auto;" :model="form">
+                <a-form style="margin: 0 auto;" :model="info">
                     <a-form-item field="name" label="头像">
                         <Upimg :src="info.n_avatar" width="100" height="100" @success="(e) => {
                             info.n_avatar = e
@@ -100,13 +105,20 @@
                         <a-input v-model="info.n_encoding" placeholder="请输入" />
                     </a-form-item>
                     <a-form-item field="post" label="会员">
-                        <a-select class="road" v-model="form.n_group_id" placeholder="请选择">
+                        <a-select class="road" v-model="info.n_group_id" placeholder="请选择">
                             <a-option :value="value.id" v-for="value in usergroupList">{{ value.n_name }}</a-option>
                         </a-select>
                     </a-form-item>
                     <a-form-item field="post" label="到期时间">
                         <a-date-picker show-time :time-picker-props="{ defaultValue: '09:09:06' }" v-model="info.n_group_time"
                             format="YYYY-MM-DD HH:mm:ss" />
+                    </a-form-item>
+                    <a-form-item field="post" label="审核员身份">
+                        <a-radio-group v-model="info.n_administrator" type="button">
+                            <a-radio value="">普通用户</a-radio>
+                            <a-radio value="2">审核员</a-radio>
+                            <a-radio value="1">管理员</a-radio>
+                        </a-radio-group>
                     </a-form-item>
                 </a-form>
             </div>
@@ -154,6 +166,11 @@ const columns = [
         width: 150,
         ellipsis: true,
         tooltip: true,
+    },
+    {
+        title: '身份',
+        slotName: 'n_administrator',
+        width: 100,
     },
     {
         title: '注册时间',

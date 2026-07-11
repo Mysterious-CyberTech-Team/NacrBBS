@@ -308,4 +308,47 @@ const downloadPoster = async () => {
         }
     }
 }
+
+@media (max-width: 767px) {
+  .share-poster {
+    max-width: 100%;
+    border-radius: 8px;
+  }
+  .poster-header {
+    padding: 8px;
+  }
+  .poster-header .avatar {
+    width: 36px;
+    height: 36px;
+  }
+  .poster-header .user-info .nickname {
+    font-size: 14px;
+  }
+  .poster-content {
+    padding: 8px;
+  }
+  .poster-content .title {
+    font-size: 15px;
+  }
+  .poster-content .desc {
+    font-size: 12px;
+  }
+  .poster-content .stats .stat-item .stat-value {
+    font-size: 16px;
+  }
+  .poster-footer {
+    padding: 8px;
+  }
+  .poster-footer .qr-code {
+    width: 64px;
+    height: 64px;
+  }
+  .poster-footer .footer-info .app-name {
+    font-size: 15px;
+  }
+  .share-actions .action-btn {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+}
 </style>
